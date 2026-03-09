@@ -80,6 +80,9 @@ const Testimonials = () => {
                       <span className="font-heading font-bold text-foreground block">{t.name}</span>
                       <span className="text-muted-foreground text-sm">{t.title}</span>
                     </cite>
+                    {t.name === "Jimmy Mendo" && (
+                      <img src={willowLakeLogo} alt="Willowlake Environmental Ltd." className="h-8 w-auto mt-3 mix-blend-multiply" />
+                    )}
                   </footer>
                 </blockquote>
               </div>

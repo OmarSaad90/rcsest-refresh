@@ -100,7 +100,10 @@ const FirstNations = () => {
             <div className="grid md:grid-cols-2 gap-10 md:gap-14 pb-12 mb-12 border-b border-border items-start">
               <div>
                 <h3 className="font-heading font-bold text-xl md:text-2xl text-foreground mb-2">{partnerships[0].name}</h3>
-                <p className="text-accent text-sm font-heading mb-6">{partnerships[0].partners}</p>
+                <div className="flex items-center gap-3 mb-6">
+                  <img src={willowLakeLogo} alt="Willowlake Environmental Ltd." className="h-10 w-auto mix-blend-multiply" />
+                  <p className="text-accent text-sm font-heading">{partnerships[0].partners}</p>
+                </div>
                 <p className="text-muted-foreground leading-relaxed mb-4">{partnerships[0].description}</p>
                 {partnerships[0].origin && (
                   <p className="text-muted-foreground leading-relaxed mb-6">{partnerships[0].origin}</p>
