@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Mail } from "lucide-react";
+import rockwoodIcon from "@/assets/rockwood-icon.png";
 
 const navItems = [
   { label: "Home", path: "/" },
