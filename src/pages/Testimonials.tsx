@@ -5,6 +5,7 @@ import heroBridge from "@/assets/hero-bridge.jpg";
 import peterImg from "@/assets/actual/peter.jpg";
 import rodneyImg from "@/assets/actual/rodney.jpg";
 import jimmyImg from "@/assets/actual/jimmy.jpg";
+import willowLakeLogo from "@/assets/willow-lake-logo.jpg";
 
 const testimonials = [
   {
