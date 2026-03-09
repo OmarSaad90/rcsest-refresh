@@ -45,7 +45,7 @@ const Index = () => {
             className="w-full h-full object-cover"
             initial={{ scale: 1 }}
             animate={{ scale: 1.08 }}
-            transition={{ duration: 20, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+            transition={{ duration: 12, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent" />
         </div>
