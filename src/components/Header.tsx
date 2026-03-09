@@ -54,7 +54,7 @@ const Header = () => {
       </div>
 
       {/* Main nav */}
-      <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+      <header className={`sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border transition-transform duration-300 ${hidden ? '-translate-y-full' : 'translate-y-0'}`}>
         <div className="container flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center">
             <img src={rockwoodLogo} alt="Rockwood Civil Solutions" className="h-10 md:h-12 w-auto mix-blend-multiply" />
