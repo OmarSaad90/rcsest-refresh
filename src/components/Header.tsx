@@ -62,6 +62,7 @@ const Header = () => {
                   <motion.div
                     layoutId="nav-indicator"
                     className="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-accent"
+                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
               </Link>
