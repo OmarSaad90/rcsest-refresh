@@ -203,10 +203,10 @@ const Index = () => {
               </div>
             </FadeIn>
 
-            <div className="grid grid-cols-2 gap-px bg-border overflow-hidden">
+            <div className="grid grid-cols-2">
               {values.map((v, i) => (
                 <FadeIn key={v.word} delay={i * 0.08}>
-                  <div className="bg-background p-6 md:p-8">
+                  <div className={`p-6 md:p-8 ${i < 2 ? 'border-b border-border' : ''} ${i % 2 === 0 ? 'border-r border-border' : ''}`}>
                     <v.icon className="text-accent mb-4" size={22} strokeWidth={1.5} />
                     <h4 className="font-heading font-semibold text-foreground mb-2">{v.word}</h4>
                     <p className="text-muted-foreground text-sm">{v.text}</p>
