@@ -4,6 +4,7 @@ import FadeIn from "@/components/FadeIn";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import landscapeImg from "@/assets/first-nations-landscape.jpg";
 import collaborationImg from "@/assets/first-nations-collaboration.jpg";
+import willowLakeLogo from "@/assets/willow-lake-logo.jpg";
 
 const partnerships = [
   {
