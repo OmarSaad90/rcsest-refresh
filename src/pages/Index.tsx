@@ -84,21 +84,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="section-dark">
-        <div className="container py-10 md:py-14">
-          <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-20">
-            {stats.map((stat, i) => (
-              <FadeIn key={stat.label} delay={i * 0.1}>
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-1">{stat.value}</div>
-                  <div className="text-primary-foreground/50 text-sm uppercase tracking-widest">{stat.label}</div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Services */}
       <section className="py-20 md:py-28">
