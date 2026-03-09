@@ -37,16 +37,8 @@ const Header = () => {
       {/* Main nav */}
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
         <div className="container flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img src={rockwoodIcon} alt="Rockwood Civil Solutions" className="h-8 md:h-10 w-auto mix-blend-multiply" />
-            <div className="flex flex-col leading-none">
-              <span className="font-heading text-lg md:text-xl font-bold tracking-tight text-foreground">
-                ROCKWOOD
-              </span>
-              <span className="hidden sm:inline text-muted-foreground text-[10px] tracking-[0.2em] uppercase">
-                Civil Solutions
-              </span>
-            </div>
+          <Link to="/" className="flex items-center">
+            <img src={rockwoodLogo} alt="Rockwood Civil Solutions" className="h-10 md:h-12 w-auto mix-blend-multiply" />
           </Link>
 
           {/* Desktop nav */}
