@@ -37,7 +37,7 @@ const Index = () => {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-end overflow-hidden">
+      <section className="relative h-[85vh] min-h-[600px] flex items-end overflow-hidden" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 95%, 0 100%)' }}>
         <div className="absolute inset-0">
           <motion.img
             src={heroBridge}
@@ -47,26 +47,44 @@ const Index = () => {
             animate={{ scale: 1.08 }}
             transition={{ duration: 12, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent" />
+          {/* Stronger cinematic gradient */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.2) 100%)' }} />
+          {/* Grain texture overlay */}
+          <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`, backgroundSize: '128px 128px' }} />
         </div>
 
-        <div className="relative container pb-16 md:pb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-            className="max-w-2xl"
-          >
-            <div className="divider-amber mb-6" />
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-primary-foreground leading-[1.05] mb-6">
+        <div className="relative container pb-20 md:pb-28">
+          <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+              className="divider-amber mb-6"
+            />
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+              className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-primary-foreground leading-[1.05] mb-6"
+            >
               Building Canada's
               <br />
               <span className="text-accent">Infrastructure</span>
-            </h1>
-            <p className="text-primary-foreground/70 text-lg md:text-xl max-w-md mb-8 font-light">
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+              className="text-primary-foreground/75 text-lg md:text-xl max-w-md mb-8 font-light"
+            >
               Over 40 years of specialized heavy civil construction consulting — coast to coast.
-            </p>
-            <div className="flex flex-wrap gap-4">
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
+              className="flex flex-wrap gap-4"
+            >
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 font-heading font-semibold text-sm uppercase tracking-wider hover:bg-amber-dark transition-colors"
@@ -79,8 +97,8 @@ const Index = () => {
               >
                 Our Story
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
