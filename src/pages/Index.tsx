@@ -37,7 +37,7 @@ const Index = () => {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-end overflow-hidden" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 95%, 0 100%)' }}>
+      <section className="relative h-[85vh] min-h-[600px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <motion.img
             src={heroBridge}
