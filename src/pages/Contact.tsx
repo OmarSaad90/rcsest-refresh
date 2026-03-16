@@ -106,6 +106,24 @@ const Contact = () => {
   }
 
   return (
+    <>
+      <PageSEO
+        title="Contact"
+        description="Contact Rockwood Civil Solutions for heavy civil construction consulting. Get expert cost estimation, scheduling & project consulting. Call (416) 806-7996."
+        keywords="contact construction consultant, heavy civil consulting inquiry, cost estimation quote, project scheduling consultation, construction consulting Ontario, Toronto, Canada, John Krasko contact"
+        canonical="https://rcsest.ca/contact"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "Rockwood Civil Solutions",
+            "telephone": "+14168067996",
+            "email": "john@rcsest.ca",
+            "url": "https://rcsest.ca/contact"
+          }
+        }}
+      />
     <section className="py-16 md:py-24">
       <div className="container max-w-5xl">
         <div className="grid md:grid-cols-12 gap-12 md:gap-16">
