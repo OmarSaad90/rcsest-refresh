@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Calendar, Shield, Lightbulb, Users, Target } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import projectDam from "@/assets/actual/woodworth.jpg";
 import projectOverpass from "@/assets/project-overpass.jpg";
@@ -36,6 +37,26 @@ const values = [
 const Index = () => {
   return (
     <>
+      <PageSEO
+        title="Home"
+        description="Heavy civil construction consulting: Expert cost estimation, project scheduling, cost control & strategic consulting. 40+ years experience across Canada. Bridges, highways, dams & infrastructure."
+        keywords="heavy civil construction consulting, cost estimation, project scheduling, cost control, construction consulting Canada, Ontario, Toronto, GTA, Vancouver, Calgary, British Columbia, Alberta, bridges, highways, dams, infrastructure, civil engineering, construction management, P3, design-build, heavy civil estimating, CPM scheduling"
+        canonical="https://rcsest.ca/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Rockwood Civil Solutions",
+          "description": "Specialized heavy civil construction consulting with over 40 years of experience across Canada.",
+          "url": "https://rcsest.ca",
+          "telephone": "+14168067996",
+          "email": "john@rcsest.ca",
+          "address": { "@type": "PostalAddress", "addressRegion": "Ontario", "addressCountry": "CA" },
+          "areaServed": { "@type": "Country", "name": "Canada" },
+          "foundingDate": "1984",
+          "founder": { "@type": "Person", "name": "John Krasko" },
+          "serviceType": ["Cost Estimation", "Project Scheduling", "Cost Control", "Construction Consulting"]
+        }}
+      />
       {/* Hero */}
       <section className="relative h-[85vh] min-h-[600px] flex items-end overflow-hidden">
         <div className="absolute inset-0">

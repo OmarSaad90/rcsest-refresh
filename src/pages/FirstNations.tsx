@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Handshake, GraduationCap, Heart } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import landscapeImg from "@/assets/first-nations-landscape.jpg";
 import collaborationImg from "@/assets/first-nations-collaboration.jpg";
@@ -47,6 +48,12 @@ const values = [
 const FirstNations = () => {
   return (
     <>
+      <PageSEO
+        title="First Nations Partnerships"
+        description="Indigenous community partnerships in heavy civil construction. Training, employment & collaborative infrastructure development with First Nations communities across Canada."
+        keywords="First Nations construction partnerships, Indigenous community engagement, construction training Indigenous, Willowlake Environmental, Kalo Due, Indigenous employment, civil construction First Nations, community development, Canada infrastructure Indigenous partnerships"
+        canonical="https://rcsest.ca/first-nations"
+      />
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[320px] flex items-end overflow-hidden">
         <div className="absolute inset-0">

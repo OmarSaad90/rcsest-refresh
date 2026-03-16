@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, DollarSign, Clock, Building2, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import projectDam from "@/assets/actual/woodworth.jpg";
 import projectOverpass from "@/assets/project-overpass.jpg";
@@ -125,6 +126,12 @@ const projects: Project[] = [
 const Projects = () => {
   return (
     <>
+      <PageSEO
+        title="Projects"
+        description="Featured heavy civil construction projects: bridges, dams, highways & infrastructure across Canada. Woodworth Dam, Strandherd Bridge, Highway 407 & more."
+        keywords="heavy civil construction projects, bridge construction Canada, dam construction, highway construction, infrastructure projects, Woodworth Dam, Strandherd Armstrong Bridge, Highway 407, Halfway River Bridge, Fort Erie, Ottawa, Ontario, British Columbia, civil engineering portfolio"
+        canonical="https://rcsest.ca/projects"
+      />
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">
         <div className="absolute inset-0">

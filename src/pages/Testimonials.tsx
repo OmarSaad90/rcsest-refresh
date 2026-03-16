@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Quote } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import peterImg from "@/assets/actual/peter.jpg";
 import rodneyImg from "@/assets/actual/rodney.jpg";
@@ -31,6 +32,12 @@ const testimonials = [
 const Testimonials = () => {
   return (
     <>
+      <PageSEO
+        title="Testimonials"
+        description="Client testimonials for Rockwood Civil Solutions. Trusted heavy civil construction consulting endorsed by industry professionals across Canada."
+        keywords="construction consulting testimonials, client reviews, heavy civil construction references, trusted construction consultant, John Krasko reviews, Rockwood Civil Solutions testimonials, Canada construction consulting"
+        canonical="https://rcsest.ca/testimonials"
+      />
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[320px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
