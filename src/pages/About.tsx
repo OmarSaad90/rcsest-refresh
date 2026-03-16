@@ -20,6 +20,23 @@ const regions = [
 const About = () => {
   return (
     <>
+      <PageSEO
+        title="About"
+        description="Meet John Krasko — 40+ years in heavy civil construction. From surveyor to industry leader, delivering expert cost estimation, scheduling & consulting across Canada."
+        keywords="John Krasko, heavy civil construction experience, construction consultant Canada, civil engineering career, infrastructure expertise, Ontario construction, Canadian construction industry, 40 years experience, cost estimating, project management"
+        canonical="https://rcsest.ca/about"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "mainEntity": {
+            "@type": "Person",
+            "name": "John Krasko",
+            "jobTitle": "Principal Consultant",
+            "worksFor": { "@type": "Organization", "name": "Rockwood Civil Solutions" },
+            "description": "Over 40 years of experience in heavy civil construction across Canada."
+          }
+        }}
+      />
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">
         <div className="absolute inset-0">

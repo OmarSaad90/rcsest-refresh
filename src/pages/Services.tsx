@@ -100,6 +100,29 @@ const services = [
 const Services = () => {
   return (
     <>
+      <PageSEO
+        title="Services"
+        description="Heavy civil construction services: cost estimation, CPM project scheduling, cost control, claims negotiations & consulting. Expert infrastructure support across Canada."
+        keywords="cost estimation services, CPM project scheduling, cost control, construction claims negotiations, heavy civil consulting, labour negotiations, P3 experience, design-build, DBFOM, quantity take-offs, risk analysis, construction management Canada, Ontario, Toronto, Vancouver, Calgary"
+        canonical="https://rcsest.ca/services"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "provider": { "@type": "Organization", "name": "Rockwood Civil Solutions" },
+          "serviceType": "Heavy Civil Construction Consulting",
+          "areaServed": { "@type": "Country", "name": "Canada" },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Construction Consulting Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cost Estimation & Analysis" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Scheduling" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cost Control" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Claims Negotiations" } }
+            ]
+          }
+        }}
+      />
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[500px] flex items-center overflow-hidden">
         <div className="absolute inset-0">
