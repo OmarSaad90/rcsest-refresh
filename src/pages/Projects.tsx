@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, DollarSign, Clock, Building2, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import projectDam from "@/assets/actual/woodworth.jpg";
 import projectOverpass from "@/assets/project-overpass.jpg";

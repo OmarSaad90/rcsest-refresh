@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Target, DollarSign, Calendar, Scale, Users, Layers, Wrench } from "lucide-react";
 import { motion } from "framer-motion";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 
 const services = [

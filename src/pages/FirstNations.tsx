@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Handshake, GraduationCap, Heart } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import landscapeImg from "@/assets/first-nations-landscape.jpg";
 import collaborationImg from "@/assets/first-nations-collaboration.jpg";

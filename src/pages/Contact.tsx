@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Phone, Mail, Linkedin, Send } from "lucide-react";
 import { z } from "zod";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 
 const serviceOptions = [
   "Detailed Cost Estimates",

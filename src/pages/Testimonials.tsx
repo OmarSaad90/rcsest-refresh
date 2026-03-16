@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Quote } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import PageSEO from "@/components/PageSEO";
 import heroBridge from "@/assets/hero-bridge.jpg";
 import peterImg from "@/assets/actual/peter.jpg";
 import rodneyImg from "@/assets/actual/rodney.jpg";
