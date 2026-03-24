@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Phone, Mail, Linkedin, Send } from "lucide-react";
+import { Phone, Mail, Linkedin, Send, Loader2 } from "lucide-react";
 import { z } from "zod";
 import FadeIn from "@/components/FadeIn";
 import PageSEO from "@/components/PageSEO";
+import { toast } from "sonner";
 
 const serviceOptions = [
   "Detailed Cost Estimates",
@@ -61,10 +62,13 @@ const Contact = () => {
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate form data
     const result = contactSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: FormErrors = {};
@@ -75,8 +79,62 @@ const Contact = () => {
       setErrors(fieldErrors);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      // Get access key from environment variable
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+      if (!accessKey) {
+        throw new Error("Web3Forms access key not configured");
+      }
+
+      // Prepare form data for Web3Forms
+      const web3FormsData = {
+        access_key: accessKey,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company || "Not provided",
+        service: formData.service || "Not specified",
+        message: formData.message || "No additional message",
+        subject: `New Contact Form Submission from ${formData.name}`,
+        from_name: "RCSest Website Contact Form",
+      };
+
+      // Submit to Web3Forms API
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(web3FormsData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+        // Reset form
+        setFormData({
+          company: "",
+          name: "",
+          phone: "",
+          email: "",
+          service: "",
+          message: "",
+        });
+      } else {
+        throw new Error(data.message || "Failed to send message");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast.error("Failed to send message. Please try again or contact us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const updateField = (field: keyof ContactForm, value: string) => {
@@ -270,9 +328,19 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-3.5 font-heading font-semibold text-sm uppercase tracking-wider hover:bg-amber-dark transition-colors"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-3.5 font-heading font-semibold text-sm uppercase tracking-wider hover:bg-amber-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Message <Send size={15} />
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message <Send size={15} />
+                  </>
+                )}
               </button>
             </form>
           </FadeIn>

@@ -1,73 +1,115 @@
-# Welcome to your Lovable project
+# Rockwood Civil Solutions Website
 
-## Project info
+A modern, professional website for Rockwood Civil Solutions - a specialized heavy civil construction consulting firm serving clients across Canada.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## About
 
-## How can I edit this code?
+Rockwood Civil Solutions provides expert consulting services in heavy civil construction, including:
+- Cost Estimation & Analysis
+- Project Scheduling & Planning
+- Cost Management & Budget Control
+- Claims & Dispute Resolution
+- Indigenous & First Nations Partnerships
+- Alternative Project Delivery (P3, Design-Build, DBFOM)
+- Constructability Services
 
-There are several ways of editing your application.
+With over 40 years of experience, founder John Krasko leads a network of industry specialists delivering tailored solutions for bridges, highways, dams, and infrastructure projects coast to coast.
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Utility-first styling
+- **shadcn/ui** - Component library (Radix UI primitives)
+- **React Router** - Client-side routing
+- **Framer Motion** - Animations
+- **React Hook Form + Zod** - Form handling and validation
+- **React Helmet Async** - SEO and meta tag management
 
-Changes made via Lovable will be committed automatically to this repo.
+## Project Structure
 
-**Use your preferred IDE**
+```
+src/
+├── assets/          # Images and static assets
+├── components/      # Reusable React components
+│   ├── ui/         # shadcn/ui component library
+│   ├── FadeIn.tsx  # Animation component
+│   ├── Footer.tsx
+│   ├── Header.tsx
+│   ├── Layout.tsx
+│   └── PageSEO.tsx # SEO meta tags component
+├── hooks/          # Custom React hooks
+├── lib/            # Utility functions
+├── pages/          # Page components
+│   ├── Index.tsx       # Homepage
+│   ├── About.tsx       # Company story
+│   ├── Services.tsx    # Service offerings
+│   ├── Projects.tsx    # Project portfolio
+│   ├── Testimonials.tsx # Client testimonials
+│   ├── FirstNations.tsx # Indigenous partnerships
+│   ├── Contact.tsx     # Contact form
+│   └── NotFound.tsx    # 404 page
+└── App.tsx         # Root component with routing
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+- Node.js 18+ and npm (or use nvm)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+# Clone the repository
+git clone <repository-url>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Navigate to project directory
+cd rcsest-refresh-main
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The site will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run build:dev` - Build in development mode
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint
+- `npm run test` - Run tests once
+- `npm run test:watch` - Run tests in watch mode
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## SEO Features
 
-## What technologies are used for this project?
+- Comprehensive meta tags on all pages
+- JSON-LD structured data for rich search results
+- Open Graph and Twitter Card support
+- Proper canonical URLs
+- Sitemap-ready structure
+- Mobile-responsive design
 
-This project is built with:
+## Deployment
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The site is built as a static SPA and can be deployed to any static hosting service:
+- Netlify
+- Vercel
+- GitHub Pages
+- AWS S3 + CloudFront
 
-## How can I deploy this project?
+## License
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+© 2024 Rockwood Civil Solutions. All rights reserved.
 
-## Can I connect a custom domain to my Lovable project?
+## Contact
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Rockwood Civil Solutions**
+Website: [https://rcsest.ca](https://rcsest.ca)
+Email: john@rcsest.ca
+Phone: (416) 806-7996
