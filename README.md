@@ -2,6 +2,14 @@
 
 A modern, professional website for Rockwood Civil Solutions - a specialized heavy civil construction consulting firm serving clients across Canada.
 
+## 🚀 Quick Links
+
+- **Project Status & Context:** See `PROJECT_STATUS.md` for current state, what's done, and what's next
+- **Web3Forms Setup:** See `WEB3FORMS_SETUP.md` for contact form configuration
+- **Netlify & Domain:** See `NETLIFY_SETUP.md` for deployment and domain connection
+
+---
+
 ## About
 
 Rockwood Civil Solutions provides expert consulting services in heavy civil construction, including:
