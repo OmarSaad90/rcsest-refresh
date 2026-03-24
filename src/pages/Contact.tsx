@@ -149,13 +149,13 @@ const Contact = () => {
                   <span className="font-medium">(416) 806-7996</span>
                 </a>
                 <a
-                  href="mailto:info@rcsest.ca"
+                  href="mailto:john@rcsest.ca"
                   className="flex items-center gap-3 text-foreground hover:text-accent transition-colors group"
                 >
                   <div className="w-10 h-10 flex items-center justify-center bg-secondary group-hover:bg-accent/10 transition-colors">
                     <Mail size={16} className="text-accent" />
                   </div>
-                  <span className="font-medium">info@rcsest.ca</span>
+                  <span className="font-medium">john@rcsest.ca</span>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/john-krasko-983a0b51/"
