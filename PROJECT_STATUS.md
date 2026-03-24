@@ -3,7 +3,7 @@
 ## 📋 Project Overview
 
 **Client:** John Krasko - Rockwood Civil Solutions
-**Website:** https://rcsest.ca (to be connected)
+**Website:** https://rcsest.ca ✅ LIVE
 **Client Type:** Elderly, not tech-savvy - minimize client involvement
 **Tech Stack:** React + Vite + TypeScript + Tailwind + shadcn/ui
 **Hosting:** Netlify
@@ -53,39 +53,10 @@
 ## 🚧 What's Left To Do
 
 ### 1. Netlify Deployment
-**Status:** Ready to deploy, not yet done
-
-**Steps:**
-1. If not connected: Connect GitHub repo to Netlify
-2. **CRITICAL:** Add environment variable in Netlify:
-   - Key: `VITE_WEB3FORMS_ACCESS_KEY`
-   - Value: `38f4b5ae-1340-41b2-ade1-a1d4788106d1`
-3. Deploy site
-4. Test contact form on live URL
-
-**Build Settings:**
-- Build command: `npm run build`
-- Publish directory: `dist`
+**Status:** ✅ COMPLETE - Site is live
 
 ### 2. Domain Connection
-**Status:** Waiting for client to provide domain access
-
-**Important:**
-- ⚠️ **DO NOT touch nameservers** (keeps email safe)
-- ⚠️ **DO NOT touch MX records** (email routing)
-
-**Steps When Domain Access Received:**
-1. Add domain `rcsest.ca` in Netlify dashboard
-2. At domain registrar (GoDaddy/Namecheap/etc), add:
-   ```
-   A Record:     @ → 75.2.60.5
-   CNAME Record: www → [your-site].netlify.app
-   ```
-3. Wait for DNS propagation (5-60 minutes)
-4. Netlify auto-enables HTTPS
-5. Test site at https://rcsest.ca
-
-**See:** `NETLIFY_SETUP.md` for detailed instructions
+**Status:** ✅ COMPLETE - Live at https://rcsest.ca
 
 ### 3. Client Email Verification
 **Status:** Verification email sent, waiting for client to click link
@@ -229,9 +200,9 @@ Message: [Message or "No additional message"]
 - **Lovable Cleanup:** Complete
 - **Web3Forms Integration:** Complete
 - **Local Testing:** Complete ✅
-- **Netlify Deployment:** Pending
-- **Domain Connection:** Waiting for client
-- **Go Live:** Pending above steps
+- **Netlify Deployment:** Complete ✅
+- **Domain Connection:** Complete ✅ (rcsest.ca)
+- **Go Live:** Complete ✅ - Site is live at https://rcsest.ca
 
 ---
 
@@ -240,11 +211,11 @@ Message: [Message or "No additional message"]
 When you return to this project, check:
 
 - [ ] Has client verified Web3Forms email?
-- [ ] Is site deployed to Netlify?
-- [ ] Is environment variable set in Netlify?
-- [ ] Has client provided domain access?
-- [ ] Is domain connected to Netlify?
-- [ ] Is site live at rcsest.ca?
+- [x] Is site deployed to Netlify? ✅
+- [x] Is environment variable set in Netlify? ✅
+- [x] Has client provided domain access? ✅
+- [x] Is domain connected to Netlify? ✅
+- [x] Is site live at rcsest.ca? ✅
 - [ ] Has contact form been tested on live site?
 
 ---
@@ -259,4 +230,4 @@ When you return to this project, check:
 ---
 
 **Last Updated:** March 24, 2026
-**Status:** Ready for Netlify deployment, waiting for client email verification and domain access
+**Status:** 🚀 LIVE at https://rcsest.ca — Remaining: client Web3Forms email verification, test contact form on live site
