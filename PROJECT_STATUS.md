@@ -6,7 +6,7 @@
 **Website:** https://rcsest.ca ✅ LIVE
 **Client Type:** Elderly, not tech-savvy - minimize client involvement
 **Tech Stack:** React + Vite + TypeScript + Tailwind + shadcn/ui
-**Hosting:** Netlify
+**Hosting:** Netlify (free forever, no monthly fees)
 **Contact Email:** john@rcsest.ca
 **Phone:** (416) 806-7996
 
@@ -22,7 +22,9 @@
   - Twitter Card metadata
   - JSON-LD structured data (Home, About, Services, Contact)
   - Geographic targeting (en_CA, Ontario, Canada)
-- ✅ No issues - production ready
+- ✅ Google Search Console verification meta tag added to index.html
+- ✅ Sitemap updated with lastmod dates
+- ✅ robots.txt cleaned up
 
 ### 2. Lovable Cleanup (COMPLETE)
 - ✅ Removed `lovable-tagger` from vite.config.ts
@@ -38,7 +40,7 @@
 - ✅ Form validation with Zod
 - ✅ Loading states and error handling
 - ✅ Toast notifications with Sonner
-- ✅ Tested locally - working perfectly
+- ✅ Honeypot field added for bot/spam protection
 - ✅ Access key secured in .env file
 
 **Web3Forms Access Key:** `38f4b5ae-1340-41b2-ade1-a1d4788106d1`
@@ -48,23 +50,40 @@
 - Client received verification email (waiting for him to click)
 - Once verified, form is fully functional
 
+### 4. Deployment (COMPLETE)
+- ✅ Site deployed to Netlify
+- ✅ Environment variable set in Netlify dashboard
+- ✅ Domain rcsest.ca connected and live
+- ✅ HTTPS enabled automatically by Netlify
+
+### 5. Google Search Console (IN PROGRESS)
+- ✅ Verification meta tag added to index.html
+- ✅ Google verification HTML file added (`googledde7de9b0779ed92.html`)
+- ⏳ Verification pending — DNS was still propagating, retry when stable
+- ⏳ Sitemap not yet submitted in Search Console (do after verification)
+
 ---
 
 ## 🚧 What's Left To Do
 
-### 1. Netlify Deployment
-**Status:** ✅ COMPLETE - Site is live
-
-### 2. Domain Connection
-**Status:** ✅ COMPLETE - Live at https://rcsest.ca
-
-### 3. Client Email Verification
-**Status:** Verification email sent, waiting for client to click link
+### 1. Client Email Verification (Web3Forms)
+**Status:** Waiting for client to click verification email
 
 **What happens after:**
 - All contact form submissions go to john@rcsest.ca
 - Client receives professional formatted emails
 - No further action needed from client ever
+
+### 2. Google Search Console Verification
+**Status:** Pending — retry once DNS fully stabilizes
+
+**Steps:**
+1. Go to Google Search Console
+2. Hit "Verify" on the `https://rcsest.ca` URL prefix property
+3. After verified, go to Sitemaps and submit `sitemap.xml`
+
+### 3. Test Contact Form on Live Site
+**Status:** Pending — waiting for client email verification first
 
 ---
 
@@ -75,7 +94,7 @@
   ```
   VITE_WEB3FORMS_ACCESS_KEY=38f4b5ae-1340-41b2-ade1-a1d4788106d1
   ```
-- **Netlify:** Must be added manually in dashboard
+- **Netlify:** Already set in dashboard ✅
 
 ### Documentation Files
 - `README.md` - Project overview and setup
@@ -85,10 +104,14 @@
 - `.env.example` - Template for environment variables
 
 ### Key Code Files
-- `src/pages/Contact.tsx` - Contact form with Web3Forms integration
+- `src/pages/Contact.tsx` - Contact form with Web3Forms + honeypot
 - `src/components/PageSEO.tsx` - SEO meta tags component
 - `src/App.tsx` - Routing (7 pages)
 - `vite.config.ts` - Build config (cleaned, no lovable-tagger)
+- `public/sitemap.xml` - Sitemap with lastmod dates
+- `public/robots.txt` - Simplified robots.txt
+- `index.html` - Contains Google Search Console verification meta tag
+- `googledde7de9b0779ed92.html` - Google Search Console verification file
 
 ### Pages (7 Total)
 1. `/` - Index (Homepage)
@@ -104,16 +127,22 @@
 ## 🔐 Security & Credentials
 
 ### Web3Forms
-- **Account Email:** Your email (for testing initially)
 - **Configured To Send To:** john@rcsest.ca
 - **Access Key:** `38f4b5ae-1340-41b2-ade1-a1d4788106d1`
 - **Free Tier:** 250 submissions/month
 - **Dashboard:** https://web3forms.com/
+- **Spam Protection:** Honeypot field in form + Web3Forms built-in filtering
+- **Note:** Access key is exposed in built JS bundle (unavoidable with frontend-only setup, acceptable risk for this site type)
 
 ### Git Security
 - ✅ `.env` is in `.gitignore`
 - ✅ `.env` removed from git tracking
 - ⚠️ Old Supabase keys in git history (not a concern - code removed)
+
+### To Change Recipient Email
+- Go to Web3Forms dashboard, change recipient email
+- Client must click verification email at new address
+- No code changes needed
 
 ---
 
@@ -131,7 +160,7 @@ npm run dev
 npm run build
 
 # Preview production build
-npm preview
+npm run preview
 ```
 
 ---
@@ -163,13 +192,19 @@ Message: [Message or "No additional message"]
 - **Approach:** Minimize all client involvement
 
 ### What Client Had To Do (Unavoidable)
-1. ✅ Click verification email for Web3Forms (one-time only)
+1. ⏳ Click verification email for Web3Forms (one-time only, still pending)
 
 ### What Client Will NEVER Have To Do
 - ❌ Create accounts
 - ❌ Manage dashboards
 - ❌ Configure anything
 - ❌ Ongoing maintenance
+
+### Payment
+- **Price:** $1,500 CAD (one-time)
+- **Hosting:** Free forever (Netlify free tier) — client saves ~$1,200/year vs old agency
+- **Client's recurring costs:** Domain + email only (yearly)
+- **Transfer options:** Whish (Taptap Send) or Western Union OMT
 
 ---
 
@@ -196,27 +231,26 @@ Message: [Message or "No additional message"]
 ## 📊 Project Timeline
 
 - **Initial Build:** Created with Lovable AI
-- **SEO Implementation:** Complete
-- **Lovable Cleanup:** Complete
-- **Web3Forms Integration:** Complete
+- **SEO Implementation:** Complete ✅
+- **Lovable Cleanup:** Complete ✅
+- **Web3Forms Integration:** Complete ✅
+- **Honeypot Spam Protection:** Complete ✅
 - **Local Testing:** Complete ✅
 - **Netlify Deployment:** Complete ✅
 - **Domain Connection:** Complete ✅ (rcsest.ca)
-- **Go Live:** Complete ✅ - Site is live at https://rcsest.ca
+- **Go Live:** Complete ✅
+- **Google Search Console:** Pending verification ⏳
+- **Web3Forms Email Verification:** Pending client action ⏳
+- **Live Contact Form Test:** Pending ⏳
 
 ---
 
 ## 🎯 Next Session Checklist
 
-When you return to this project, check:
-
 - [ ] Has client verified Web3Forms email?
-- [x] Is site deployed to Netlify? ✅
-- [x] Is environment variable set in Netlify? ✅
-- [x] Has client provided domain access? ✅
-- [x] Is domain connected to Netlify? ✅
-- [x] Is site live at rcsest.ca? ✅
-- [ ] Has contact form been tested on live site?
+- [ ] Test contact form on live site after verification
+- [ ] Retry Google Search Console verification (DNS should be stable)
+- [ ] Submit sitemap.xml in Search Console after verification
 
 ---
 
@@ -226,8 +260,9 @@ When you return to this project, check:
 - **Web3Forms Docs:** https://docs.web3forms.com/
 - **Web3Forms Support:** support@web3forms.com
 - **DNS Checker:** https://dnschecker.org/
+- **Google Search Console:** https://search.google.com/search-console/
 
 ---
 
 **Last Updated:** March 24, 2026
-**Status:** 🚀 LIVE at https://rcsest.ca — Remaining: client Web3Forms email verification, test contact form on live site
+**Status:** 🚀 LIVE at https://rcsest.ca — Pending: client email verification, Search Console verification, live form test

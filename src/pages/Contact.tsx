@@ -102,6 +102,7 @@ const Contact = () => {
         message: formData.message || "No additional message",
         subject: `New Contact Form Submission from ${formData.name}`,
         from_name: "RCSest Website Contact Form",
+        botcheck: "",
       };
 
       // Submit to Web3Forms API
@@ -233,6 +234,7 @@ const Contact = () => {
           {/* Right — form */}
           <FadeIn className="md:col-span-8" delay={0.1}>
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
