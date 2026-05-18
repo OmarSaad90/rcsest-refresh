@@ -42,10 +42,10 @@ const projects: Project[] = [
       "Led First Nations engagement efforts",
     ],
     challenges: [
-      "Remote working area — secured local housing for workforce",
-      "High fluctuating tides — collaborated with local barge firm",
-      "COVID-19 — implemented health protocols and flexible schedules",
-      "Poor rock quality — re-engineered rock bolting sequence",
+      "Remote working area: secured local housing for workforce",
+      "High fluctuating tides: collaborated with local barge firm",
+      "COVID-19: implemented health protocols and flexible schedules",
+      "Poor rock quality: re-engineered rock bolting sequence",
     ],
   },
   {
@@ -66,8 +66,8 @@ const projects: Project[] = [
       "Managed subcontractor and supplier negotiations",
     ],
     challenges: [
-      "CN track closures — managed track closure coordination",
-      "Limited site access — used abandoned CP rail corridor for multiple access points",
+      "CN track closures: managed track closure coordination",
+      "Limited site access: used abandoned CP rail corridor for multiple access points",
     ],
   },
   {
@@ -131,6 +131,23 @@ const Projects = () => {
         description="Featured heavy civil construction projects: bridges, dams, highways & infrastructure across Canada. Woodworth Dam, Strandherd Bridge, Highway 407 & more."
         keywords="heavy civil construction projects, bridge construction Canada, dam construction, highway construction, infrastructure projects, Woodworth Dam, Strandherd Armstrong Bridge, Highway 407, Halfway River Bridge, Fort Erie, Ottawa, Ontario, British Columbia, civil engineering portfolio"
         canonical="https://rcsest.ca/projects"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Projects — Rockwood Civil Solutions",
+          "description": "Featured heavy civil construction projects across Canada.",
+          "url": "https://rcsest.ca/projects",
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Woodworth Dam Replacement", "url": "https://rcsest.ca/projects#woodworth" },
+              { "@type": "ListItem", "position": 2, "name": "Q.E.W. CN/CP Overpass Replacement", "url": "https://rcsest.ca/projects#qew" },
+              { "@type": "ListItem", "position": 3, "name": "Halfway River Bridge Construction", "url": "https://rcsest.ca/projects#halfway" },
+              { "@type": "ListItem", "position": 4, "name": "Strandherd Armstrong Bridge", "url": "https://rcsest.ca/projects#strandherd" },
+              { "@type": "ListItem", "position": 5, "name": "Kirby Road Extension", "url": "https://rcsest.ca/projects#kirby" }
+            ]
+          }
+        }}
       />
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">

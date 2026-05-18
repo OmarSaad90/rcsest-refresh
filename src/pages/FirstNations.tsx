@@ -14,12 +14,12 @@ const partnerships = [
     description:
       "Formed to unite strengths and work together on significant civil projects across Canada. Our shared mission is to actively engage the community and its members, creating opportunities for local involvement and contributing to a lasting legacy.",
     origin:
-      "The seeds were planted in 2017 when John Krasko first met Jimmy Mendo while pursuing the Tłı̨chǫ All-Season Road P3 project. Although that pursuit was unsuccessful, Jimmy and John maintained their friendship and built something more meaningful — a legacy founded on trust.",
+      "The seeds were planted in 2017 when John Krasko first met Jimmy Mendo while pursuing the Tłı̨chǫ All-Season Road P3 project. Although that pursuit was unsuccessful, Jimmy and John maintained their friendship and built something more meaningful: a legacy founded on trust.",
     motto: "A partnership creating a legacy of trust to build a brighter future.",
   },
   {
     name: "JEGA TUE Limited Partnership",
-    partners: "Based in Tulita, NWT — also formed with Jimmy Mendo",
+    partners: "Based in Tulita, NWT (also formed with Jimmy Mendo)",
     description:
       "Focuses on delivering projects in the Sahtu Region, continuing our commitment to community engagement, skill development, and regional prosperity.",
     origin: null,
@@ -36,7 +36,7 @@ const values = [
   {
     icon: GraduationCap,
     title: "Training & Development",
-    text: "Employing, training, and retaining local talent — ensuring prosperity is shared equally among everyone.",
+    text: "Employing, training, and retaining local talent to ensure prosperity is shared equally among everyone.",
   },
   {
     icon: Heart,
@@ -50,9 +50,21 @@ const FirstNations = () => {
     <>
       <PageSEO
         title="First Nations Partnerships"
-        description="Indigenous community partnerships in heavy civil construction. Training, employment & collaborative infrastructure development with First Nations communities across Canada."
+        description="First Nations partnerships in heavy civil construction: training, employment and community development with Indigenous communities across Canada."
         keywords="First Nations construction partnerships, Indigenous community engagement, construction training Indigenous, Willowlake Environmental, Kalo Due, Indigenous employment, civil construction First Nations, community development, Canada infrastructure Indigenous partnerships"
         canonical="https://rcsest.ca/first-nations"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "First Nations Partnerships — Rockwood Civil Solutions",
+          "description": "First Nations partnerships in heavy civil construction: training, employment and community development with Indigenous communities across Canada.",
+          "url": "https://rcsest.ca/first-nations",
+          "about": {
+            "@type": "Organization",
+            "name": "Rockwood Civil Solutions",
+            "description": "Building meaningful partnerships with Indigenous communities through employment, training and collaborative project delivery."
+          }
+        }}
       />
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[320px] flex items-end overflow-hidden">
@@ -95,8 +107,7 @@ const FirstNations = () => {
       <section className="py-20 md:py-28">
         <div className="container max-w-5xl">
           <FadeIn>
-            <span className="text-accent font-heading text-sm font-semibold uppercase tracking-widest">Our Partnerships</span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-3 mb-14 leading-tight">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-14 leading-tight">
               Collaborations built
               <br />on trust
             </h2>
@@ -116,7 +127,7 @@ const FirstNations = () => {
                   <p className="text-muted-foreground leading-relaxed mb-6">{partnerships[0].origin}</p>
                 )}
                 {partnerships[0].motto && (
-                  <blockquote className="border-l-2 border-accent pl-6 py-2">
+                  <blockquote className="bg-accent/10 px-6 py-4">
                     <p className="text-foreground font-heading text-lg italic">"{partnerships[0].motto}"</p>
                   </blockquote>
                 )}

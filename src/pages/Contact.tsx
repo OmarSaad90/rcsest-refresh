@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Phone, Mail, Linkedin, Send, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Phone, Mail, Linkedin, Send, Loader2, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import FadeIn from "@/components/FadeIn";
 import PageSEO from "@/components/PageSEO";
@@ -152,12 +153,28 @@ const Contact = () => {
 
   if (submitted) {
     return (
-      <section className="py-16 md:py-24">
+      <section className="py-24 md:py-36">
         <div className="container max-w-xl text-center">
           <FadeIn>
-            <div className="divider-amber mb-4 mx-auto" />
-            <h1 className="text-3xl font-heading font-bold text-foreground mb-4">Thank You</h1>
-            <p className="text-muted-foreground">We've received your inquiry and will be in touch shortly.</p>
+            <div className="divider-amber mb-6 mx-auto" />
+            <h1 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Thank You</h1>
+            <p className="text-muted-foreground mb-10 leading-relaxed">
+              We've received your inquiry and will be in touch shortly.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 font-heading font-semibold text-sm uppercase tracking-wider hover:bg-amber-dark transition-colors"
+              >
+                Back to Home
+              </Link>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 border border-border text-foreground px-6 py-3 font-heading font-semibold text-sm uppercase tracking-wider hover:border-accent hover:text-accent transition-colors"
+              >
+                View Our Work <ArrowRight size={16} />
+              </Link>
+            </div>
           </FadeIn>
         </div>
       </section>
@@ -237,10 +254,11 @@ const Contact = () => {
               <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <label htmlFor="contact-name" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Full Name *
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     maxLength={100}
                     value={formData.name}
@@ -251,10 +269,11 @@ const Contact = () => {
                   {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
                 </div>
                 <div>
-                  <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <label htmlFor="contact-company" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Company
                   </label>
                   <input
+                    id="contact-company"
                     type="text"
                     maxLength={100}
                     value={formData.company}
@@ -268,10 +287,11 @@ const Contact = () => {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <label htmlFor="contact-email" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Email *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     maxLength={255}
                     value={formData.email}
@@ -282,10 +302,11 @@ const Contact = () => {
                   {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
                 </div>
                 <div>
-                  <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <label htmlFor="contact-phone" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Phone *
                   </label>
                   <input
+                    id="contact-phone"
                     type="tel"
                     maxLength={20}
                     value={formData.phone}
@@ -298,10 +319,11 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                <label htmlFor="contact-service" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                   Service of Interest
                 </label>
                 <select
+                  id="contact-service"
                   value={formData.service}
                   onChange={(e) => updateField("service", e.target.value)}
                   className={`${inputClass("service")} appearance-none`}
@@ -314,10 +336,11 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                <label htmlFor="contact-message" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={4}
                   maxLength={2000}
                   value={formData.message}

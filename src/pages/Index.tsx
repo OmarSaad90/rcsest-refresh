@@ -8,12 +8,6 @@ import projectDam from "@/assets/actual/woodworth.jpg";
 import projectOverpass from "@/assets/project-overpass.jpg";
 import projectRoad from "@/assets/actual/Kirby-Road-Extension.jpg";
 
-const stats = [
-  { value: "40+", label: "Years Experience" },
-  { value: "7+", label: "Provinces Served" },
-  { value: "100+", label: "Projects Delivered" },
-];
-
 const services = [
   { icon: Target, title: "Cost Estimation", desc: "Precise, technology-driven estimates for heavy civil projects" },
   { icon: Calendar, title: "Project Scheduling", desc: "Expert CPM scheduling and timeline optimization" },
@@ -39,7 +33,7 @@ const Index = () => {
     <>
       <PageSEO
         title="Home"
-        description="Heavy civil construction consulting: Expert cost estimation, project scheduling, cost control & strategic consulting. 40+ years experience across Canada. Bridges, highways, dams & infrastructure."
+        description="Expert heavy civil construction consulting across Canada. Cost estimation, scheduling, cost control and strategic consulting. 40+ years of experience."
         keywords="heavy civil construction consulting, cost estimation, project scheduling, cost control, construction consulting Canada, Ontario, Toronto, GTA, Vancouver, Calgary, British Columbia, Alberta, bridges, highways, dams, infrastructure, civil engineering, construction management, P3, design-build, heavy civil estimating, CPM scheduling"
         canonical="https://rcsest.ca/"
         jsonLd={{
@@ -98,7 +92,7 @@ const Index = () => {
               transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
               className="text-primary-foreground/75 text-lg md:text-xl max-w-md mb-8 font-light"
             >
-              Over 40 years of specialized heavy civil construction consulting — coast to coast.
+              Over 40 years of specialized heavy civil construction consulting, coast to coast.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -157,8 +151,7 @@ const Index = () => {
           <FadeIn>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div>
-                <span className="text-accent font-heading text-sm font-semibold uppercase tracking-widest">Portfolio</span>
-                <h2 className="text-3xl md:text-5xl font-heading font-bold text-foreground mt-3">
+                <h2 className="text-3xl md:text-5xl font-heading font-bold text-foreground">
                   Featured Projects
                 </h2>
               </div>
@@ -213,8 +206,7 @@ const Index = () => {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <FadeIn>
               <div>
-                <span className="text-accent font-heading text-sm font-semibold uppercase tracking-widest">Our Principles</span>
-                <h2 className="text-3xl md:text-5xl font-heading font-bold text-foreground mt-3 mb-6 leading-tight">
+                <h2 className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6 leading-tight">
                   Built on trust,
                   <br />driven by results
                 </h2>

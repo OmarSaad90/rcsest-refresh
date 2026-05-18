@@ -22,7 +22,7 @@ const About = () => {
     <>
       <PageSEO
         title="About"
-        description="Meet John Krasko — 40+ years in heavy civil construction. From surveyor to industry leader, delivering expert cost estimation, scheduling & consulting across Canada."
+        description="Meet John Krasko: 40+ years in heavy civil construction, from surveyor to industry leader. Expert cost estimation, scheduling and consulting across Canada."
         keywords="John Krasko, heavy civil construction experience, construction consultant Canada, civil engineering career, infrastructure expertise, Ontario construction, Canadian construction industry, 40 years experience, cost estimating, project management"
         canonical="https://rcsest.ca/about"
         jsonLd={{
@@ -75,8 +75,7 @@ const About = () => {
             {/* Story */}
             <div className="md:col-span-7 md:col-start-6">
               <FadeIn>
-                <span className="text-accent font-heading text-sm font-semibold uppercase tracking-widest">About Rockwood</span>
-                <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-3 mb-8 leading-tight">
+                <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-8 leading-tight">
                   40+ years shaping
                   <br />Canada's landscape
                 </h2>
@@ -101,7 +100,7 @@ const About = () => {
               </FadeIn>
 
               <FadeIn delay={0.25}>
-                <blockquote className="border-l-2 border-accent pl-6 py-2 mb-10">
+                <blockquote className="bg-accent/10 px-6 py-5 mb-10">
                   <p className="text-foreground font-heading text-lg md:text-xl italic leading-relaxed">
                     "We listen to our clients' needs and deliver tailored, practical solutions."
                   </p>
@@ -139,8 +138,7 @@ const About = () => {
       <section className="py-20 md:py-28">
         <div className="container text-center">
           <FadeIn>
-            <span className="text-accent font-heading text-sm font-semibold uppercase tracking-widest">Coast to Coast</span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-3 mb-12">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-12">
               Serving clients nationwide
             </h2>
           </FadeIn>

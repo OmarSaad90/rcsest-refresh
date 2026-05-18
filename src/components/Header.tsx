@@ -26,7 +26,7 @@ const Header = () => {
       // Hide when scrolling up, show when scrolling down or at top
       if (y < 50) {
         setHidden(false);
-      } else if (y < lastScrollY.current) {
+      } else if (y > lastScrollY.current) {
         setHidden(true);
       } else {
         setHidden(false);

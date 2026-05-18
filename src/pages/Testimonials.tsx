@@ -37,6 +37,44 @@ const Testimonials = () => {
         description="Client testimonials for Rockwood Civil Solutions. Trusted heavy civil construction consulting endorsed by industry professionals across Canada."
         keywords="construction consulting testimonials, client reviews, heavy civil construction references, trusted construction consultant, John Krasko reviews, Rockwood Civil Solutions testimonials, Canada construction consulting"
         canonical="https://rcsest.ca/testimonials"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "Client Testimonials — Rockwood Civil Solutions",
+          "url": "https://rcsest.ca/testimonials",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Peter Jokinen" },
+                "reviewBody": "I have had the pleasure of working with John Krasko for the past 15 years and can confidently state that he is both energetic and trustworthy.",
+                "itemReviewed": { "@type": "Organization", "name": "Rockwood Civil Solutions" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Rodney Mol" },
+                "reviewBody": "John was instrumental in the project development and execution, leading the scope and cost estimate all through preconstruction.",
+                "itemReviewed": { "@type": "Organization", "name": "Rockwood Civil Solutions" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Jimmy Mendo", "jobTitle": "President, Willowlake Environmental Ltd." },
+                "reviewBody": "John is a trustworthy person who always keeps his word. I would recommend him to anyone in need of consultation on heavy civil projects.",
+                "itemReviewed": { "@type": "Organization", "name": "Rockwood Civil Solutions" }
+              }
+            }
+          ]
+        }}
       />
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[320px] flex items-end overflow-hidden">
@@ -66,7 +104,7 @@ const Testimonials = () => {
               >
                 {/* Portrait */}
                 <div className="shrink-0">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden ring-4 ring-accent/20">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden">
                     <img
                       src={t.image}
                       alt={t.name}

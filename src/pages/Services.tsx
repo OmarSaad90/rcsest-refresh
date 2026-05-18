@@ -16,8 +16,6 @@ const services = [
       "Risk matrices to identify, quantify, and mitigate project risks",
       "Benchmarking against industry standards for competitive budgets",
     ],
-    stat: "150+",
-    statLabel: "Projects estimated",
   },
   {
     icon: DollarSign,
@@ -29,8 +27,6 @@ const services = [
       "Continuous monitoring and forecasting for early overrun detection",
       "Cash flow analysis and funding optimization",
     ],
-    stat: "$2B+",
-    statLabel: "Budgets managed",
   },
   {
     icon: Calendar,
@@ -42,8 +38,6 @@ const services = [
       "Schedule risk analysis for critical path identification",
       "Periodic updates and reporting for project alignment",
     ],
-    stat: "98%",
-    statLabel: "On-time delivery",
   },
   {
     icon: Scale,
@@ -55,8 +49,6 @@ const services = [
       "Delay and disruption forensic analysis",
       "Expert reporting for arbitration, mediation, or litigation",
     ],
-    stat: "100%",
-    statLabel: "Resolution rate",
   },
   {
     icon: Users,
@@ -67,8 +59,6 @@ const services = [
       "Training and mentorship programs to enhance skills",
       "Integrating community engagement into project delivery",
     ],
-    stat: "10+",
-    statLabel: "Community partners",
   },
   {
     icon: Layers,
@@ -79,8 +69,6 @@ const services = [
       "Proven experience on major Canadian infrastructure projects",
       "Lifecycle costing and value-for-money analysis",
     ],
-    stat: "P3",
-    statLabel: "Delivery expertise",
   },
   {
     icon: Wrench,
@@ -92,8 +80,6 @@ const services = [
       "Budget cross-checks and value engineering opportunities",
       "Early identification of utility conflicts and access constraints",
     ],
-    stat: "40%",
-    statLabel: "Risk reduction avg.",
   },
 ];
 
@@ -102,7 +88,7 @@ const Services = () => {
     <>
       <PageSEO
         title="Services"
-        description="Heavy civil construction services: cost estimation, CPM project scheduling, cost control, claims negotiations & consulting. Expert infrastructure support across Canada."
+        description="Heavy civil construction services: cost estimation, CPM scheduling, cost control, claims and consulting. Expert infrastructure support across Canada."
         keywords="cost estimation services, CPM project scheduling, cost control, construction claims negotiations, heavy civil consulting, labour negotiations, P3 experience, design-build, DBFOM, quantity take-offs, risk analysis, construction management Canada, Ontario, Toronto, Vancouver, Calgary"
         canonical="https://rcsest.ca/services"
         jsonLd={{
@@ -143,19 +129,12 @@ const Services = () => {
                 <br />
                 <span className="text-accent">do best.</span>
               </h1>
-              <p className="text-primary-foreground/50 mt-6 text-lg max-w-md leading-relaxed">
-                Seven core disciplines, one relentless standard — delivering certainty to every project we touch.
+              <p className="text-primary-foreground/75 mt-6 text-lg max-w-md leading-relaxed">
+                Seven core disciplines, one relentless standard: delivering certainty to every project we touch.
               </p>
             </div>
           </FadeIn>
         </div>
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-accent to-transparent" />
-        </motion.div>
       </section>
 
       {/* Services — alternating dark/light bands */}
@@ -170,9 +149,7 @@ const Services = () => {
           >
 
             <div className="container relative py-20 md:py-28">
-              <div className={`grid md:grid-cols-12 gap-10 md:gap-16 items-start ${
-                !isEven ? "direction-rtl" : ""
-              }`}>
+              <div className="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
                 {/* Left column — number + title + stat */}
                 <div className={`md:col-span-5 ${!isEven ? "md:order-last" : ""}`}>
                   <FadeIn direction={isEven ? "left" : "right"}>
