@@ -6,6 +6,22 @@ import FadeIn from "@/components/FadeIn";
 import PageSEO from "@/components/PageSEO";
 import { toast } from "sonner";
 
+/**
+ * Formspree endpoint for the contact form.
+ *
+ * Deliberately not env-only. The form id is public either way, since it ships
+ * in the client bundle, so pulling it from an env var buys no secrecy and adds
+ * a way for the form to break silently when a deploy target is missing the
+ * variable. The literal is the working default; VITE_FORMSPREE_ENDPOINT
+ * overrides it when a different destination is needed.
+ *
+ * To change where submissions land, update the recipient in the Formspree
+ * dashboard rather than editing this. A new recipient address has to confirm
+ * itself before Formspree will deliver to it.
+ */
+const FORMSPREE_ENDPOINT =
+  import.meta.env.VITE_FORMSPREE_ENDPOINT || "https://formspree.io/f/xoeabrop";
+
 const serviceOptions = [
   "Detailed Cost Estimates",
   "Cost Control Support",
@@ -85,52 +101,49 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      // Get access key from environment variable
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-
-      if (!accessKey) {
-        throw new Error("Web3Forms access key not configured");
-      }
-
-      // Prepare form data for Web3Forms
-      const web3FormsData = {
-        access_key: accessKey,
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        company: formData.company || "Not provided",
-        service: formData.service || "Not specified",
-        message: formData.message || "No additional message",
-        subject: `New Contact Form Submission from ${formData.name}`,
-        from_name: "RCSest Website Contact Form",
-        botcheck: "",
+      // Fields prefixed with _ are Formspree directives rather than content.
+      // _replyto makes "Reply" in the mail client go to the enquirer, and
+      // _gotcha is the honeypot: Formspree discards the submission silently
+      // if it arrives non-empty.
+      const payload = {
+        _subject: `New enquiry from ${formData.name}`,
+        _replyto: formData.email,
+        _gotcha: "",
+        Name: formData.name,
+        Email: formData.email,
+        Phone: formData.phone,
+        Company: formData.company || "Not provided",
+        Service: formData.service || "Not specified",
+        Message: formData.message || "No additional message",
       };
 
-      // Submit to Web3Forms API
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(web3FormsData),
+        body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
-
-      if (data.success) {
-        setSubmitted(true);
-        // Reset form
-        setFormData({
-          company: "",
-          name: "",
-          phone: "",
-          email: "",
-          service: "",
-          message: "",
-        });
-      } else {
-        throw new Error(data.message || "Failed to send message");
+      if (!response.ok) {
+        // Formspree reports validation and configuration problems as
+        // { errors: [{ message }] }. Surface the reason instead of a
+        // generic failure so a misconfigured form is diagnosable.
+        const data = await response.json().catch(() => null);
+        const reason = data?.errors?.map((e: { message: string }) => e.message).join(", ");
+        throw new Error(reason || `Formspree responded ${response.status}`);
       }
+
+      setSubmitted(true);
+      setFormData({
+        company: "",
+        name: "",
+        phone: "",
+        email: "",
+        service: "",
+        message: "",
+      });
     } catch (error) {
       console.error("Form submission error:", error);
       toast.error("Failed to send message. Please try again or contact us directly.");
@@ -251,7 +264,19 @@ const Contact = () => {
           {/* Right — form */}
           <FadeIn className="md:col-span-8" delay={0.1}>
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
+              {/* Honeypot. Formspree discards any submission where _gotcha
+                  arrives non-empty, so only bots that fill hidden fields are
+                  caught. tabIndex and autoComplete keep it away from real users
+                  and password managers. */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+                style={{ display: "none" }}
+              />
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="contact-name" className="text-xs font-heading uppercase tracking-widest text-muted-foreground mb-1.5 block">
