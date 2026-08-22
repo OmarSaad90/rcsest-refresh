@@ -1,94 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Target, DollarSign, Calendar, Scale, Users, Layers, Wrench } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import FadeIn from "@/components/FadeIn";
 import PageSEO from "@/components/PageSEO";
+import { services } from "@/data/services";
 import heroBridge from "@/assets/hero-bridge.jpg";
-
-const services = [
-  {
-    icon: Target,
-    title: "Cost Estimation & Analysis",
-    description: "Precise, customized cost estimation services that support informed decision-making and successful project delivery.",
-    points: [
-      "Accurate quantity take-offs leveraging advanced software",
-      "Comprehensive labor, materials, equipment & subcontractor evaluations",
-      "Risk matrices to identify, quantify, and mitigate project risks",
-      "Benchmarking against industry standards for competitive budgets",
-    ],
-  },
-  {
-    icon: DollarSign,
-    title: "Cost Management & Budget Control",
-    description: "Maintaining financial discipline throughout the entire project lifecycle.",
-    points: [
-      "Comprehensive project budgets aligned with objectives",
-      "Cost coding structures for seamless tracking",
-      "Continuous monitoring and forecasting for early overrun detection",
-      "Cash flow analysis and funding optimization",
-    ],
-  },
-  {
-    icon: Calendar,
-    title: "Project Scheduling & Planning",
-    description: "Efficient scheduling and resource allocation to achieve project goals on time.",
-    points: [
-      "Baseline schedules tailored to project-specific requirements",
-      "Two-week look-ahead schedules to meet key milestones",
-      "Schedule risk analysis for critical path identification",
-      "Periodic updates and reporting for project alignment",
-    ],
-  },
-  {
-    icon: Scale,
-    title: "Claims & Dispute Resolution",
-    description: "Specialized consulting to manage claims and mitigate disputes effectively.",
-    points: [
-      "Claims preparation with cost and schedule analysis",
-      "Dispute avoidance strategies and risk assessment",
-      "Delay and disruption forensic analysis",
-      "Expert reporting for arbitration, mediation, or litigation",
-    ],
-  },
-  {
-    icon: Users,
-    title: "Indigenous & First Nations Partnerships",
-    description: "Fostering meaningful engagement and sustainable development with Indigenous communities.",
-    points: [
-      "Building collaborative relationships with First Nations communities",
-      "Training and mentorship programs to enhance skills",
-      "Integrating community engagement into project delivery",
-    ],
-  },
-  {
-    icon: Layers,
-    title: "Alternative Project Delivery",
-    description: "Strategic guidance across P3, Design-Build, DBF, and DBFOM delivery models.",
-    points: [
-      "Risk allocation, contractual frameworks, and procurement strategies",
-      "Proven experience on major Canadian infrastructure projects",
-      "Lifecycle costing and value-for-money analysis",
-    ],
-  },
-  {
-    icon: Wrench,
-    title: "Constructability Services",
-    description: "Ensuring projects are practical, efficient, and risk-managed from the start.",
-    points: [
-      "Review of drawings and specs for clarity and buildability",
-      "Construction sequencing, phasing, and site logistics assessment",
-      "Budget cross-checks and value engineering opportunities",
-      "Early identification of utility conflicts and access constraints",
-    ],
-  },
-];
 
 const Services = () => {
   return (
     <>
       <PageSEO
         title="Services"
-        description="Heavy civil construction services: cost estimation, CPM scheduling, cost control, claims and consulting. Expert infrastructure support across Canada."
+        description="Heavy civil construction consulting: cost estimation, constructability review, CPM scheduling, cost control, claims and alternative project delivery across Canada."
         keywords="cost estimation services, CPM project scheduling, cost control, construction claims negotiations, heavy civil consulting, labour negotiations, P3 experience, design-build, DBFOM, quantity take-offs, risk analysis, construction management Canada, Ontario, Toronto, Vancouver, Calgary"
         canonical="https://rcsest.ca/services"
         jsonLd={{
@@ -101,10 +24,14 @@ const Services = () => {
             "@type": "OfferCatalog",
             "name": "Construction Consulting Services",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cost Estimation & Analysis" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Scheduling" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cost Control" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Claims Negotiations" } }
+              ...services.map((service) => ({
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": service.title,
+                  "url": `https://rcsest.ca${service.linkTo}`,
+                },
+              })),
             ]
           }
         }}
@@ -178,6 +105,15 @@ const Services = () => {
                     }`}>
                       {service.description}
                     </p>
+
+                    {/* Detail page link */}
+                    <Link
+                      to={service.linkTo}
+                      className="inline-flex items-center gap-2 text-accent font-heading font-semibold text-sm uppercase tracking-wider transition-all hover:gap-3"
+                    >
+                      Read more<span className="sr-only"> about {service.title}</span>
+                      <ArrowRight size={16} />
+                    </Link>
 
                   </FadeIn>
                 </div>

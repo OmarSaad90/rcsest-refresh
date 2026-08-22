@@ -3,29 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      SEO meta tags are owned by src/components/PageSEO.tsx (react-helmet-async).
+      Do NOT add description / keywords / canonical / og:* / twitter:* / robots here.
+      Helmet only removes tags carrying data-rh, so anything declared statically in
+      this file survives forever and Helmet appends a second copy next to it. That
+      produced two conflicting <link rel="canonical"> on every non-home page.
+      The <title> below is safe: Helmet overwrites document.title in place, and it
+      keeps a sane fallback for scrapers that do not execute JS.
+    -->
     <title>Rockwood Civil Solutions — Heavy Civil Construction Consulting Canada</title>
-    <meta name="description" content="Over 40 years of specialized heavy civil construction consulting across Canada. Cost estimation, project scheduling, cost control, and expert consulting services.">
-    <meta name="keywords" content="heavy civil construction consulting, cost estimation, project scheduling, cost control, construction consulting Canada, Ontario, infrastructure">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <meta name="author" content="Rockwood Civil Solutions" />
-    <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="nA56lkH5kN9DmCM_RHSd5qeBC54_Ol5fr8HLBlbqXrs" />
-    <link rel="canonical" href="https://rcsest.ca/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Rockwood Civil Solutions" />
-    <meta property="og:locale" content="en_CA" />
-    <meta property="og:image" content="https://rcsest.ca/og-image.png" />
-    <meta property="og:title" content="Rockwood Civil Solutions — Heavy Civil Construction Consulting Canada" />
-    <meta property="og:description" content="Over 40 years of specialized heavy civil construction consulting across Canada. Cost estimation, project scheduling, cost control, and expert consulting." />
-    <meta property="og:url" content="https://rcsest.ca/" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rockwood Civil Solutions — Heavy Civil Construction Consulting Canada" />
-    <meta name="twitter:description" content="Over 40 years of specialized heavy civil construction consulting across Canada. Cost estimation, project scheduling, and expert consulting." />
-    <meta name="twitter:image" content="https://rcsest.ca/og-image.png" />
-</head>
+  </head>
 
   <body>
     <div id="root"></div>

@@ -52,8 +52,11 @@ const PageSEO = ({
       {/* Additional SEO */}
       <meta name="robots" content="index, follow" />
       <meta name="author" content="Rockwood Civil Solutions" />
+      {/* Business location. Service area is expressed as areaServed in JSON-LD,
+          which is the signal Google actually reads for coverage. */}
       <meta name="geo.region" content="CA-ON" />
       <meta name="geo.placename" content="Ontario, Canada" />
+      <meta name="geo.country" content="CA" />
 
       {jsonLd && (
         <script type="application/ld+json">
